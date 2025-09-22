@@ -1,103 +1,51 @@
-import Image from "next/image";
+import { storeLinks } from "@/constants/storeLinks";
 
 export default function Home() {
+  const hasAppStore = Boolean(storeLinks.appStore);
+  const hasGooglePlay = Boolean(storeLinks.googlePlay);
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
+    <div className="min-h-full grid place-items-center p-8 sm:p-20">
+      <main className="max-w-3xl text-center flex flex-col items-center gap-8">
+        <div className="inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-white/15 px-3 py-1 text-xs/5 text-black/70 dark:text-white/70">
+          <span className="size-2 rounded-full bg-emerald-500" />
+          Coming soon
+        </div>
+        <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight">
+          Digitize your wardrobe with Lodea,
+          <br className="hidden sm:block" />
+          discover your best outfit every day
+        </h1>
+        <p className="text-base sm:text-lg text-black/70 dark:text-white/70 max-w-2xl">
+          Lodea is your personal wardrobe assistant that lets you save your clothes
+          and recommends smart outfits based on the weather and your calendar.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
           <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href={hasAppStore ? storeLinks.appStore : "#"}
+            className={`h-12 px-6 rounded-full bg-black text-white dark:bg-white dark:text-black inline-flex items-center justify-center gap-2 transition ${
+              hasAppStore ? "hover:opacity-90" : "opacity-50 pointer-events-none"
+            }`}
+            aria-label="Download on the App Store"
+            aria-disabled={!hasAppStore}
+            tabIndex={hasAppStore ? 0 : -1}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
+            <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="currentColor"><path d="M17.564 13.729c-.03-3.008 2.457-4.458 2.57-4.531-1.403-2.05-3.584-2.33-4.356-2.36-1.859-.19-3.628 1.09-4.57 1.09-.96 0-2.404-1.07-3.957-1.04-2.03.03-3.914 1.182-4.96 3-2.12 3.67-.54 9.1 1.52 12.074 1.01 1.45 2.21 3.07 3.79 3.01 1.53-.06 2.11-.98 3.96-.98 1.83 0 2.39.98 3.98.95 1.65-.03 2.7-1.48 3.71-2.94 1.17-1.72 1.65-3.39 1.67-3.48-.04-.02-3.21-1.23-3.26-4.79zM14.63 4.86c.82-1 1.37-2.38 1.22-3.76-1.18.05-2.62.79-3.46 1.78-.76.88-1.43 2.3-1.25 3.65 1.32.1 2.67-.67 3.49-1.67z"/></svg>
+            App Store
           </a>
           <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href={hasGooglePlay ? storeLinks.googlePlay : "#"}
+            className={`h-12 px-6 rounded-full border border-black/10 dark:border-white/15 inline-flex items-center justify-center gap-2 transition ${
+              hasGooglePlay ? "hover:bg-black/5 dark:hover:bg-white/10" : "opacity-50 pointer-events-none"
+            }`}
+            aria-label="Get it on Google Play"
+            aria-disabled={!hasGooglePlay}
+            tabIndex={hasGooglePlay ? 0 : -1}
           >
-            Read our docs
+            <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="currentColor"><path d="M1.5 2.933v18.134c0 .59.64.96 1.148.66l11.016-6.404-12.164-7.07a.75.75 0 0 0-.5-.125zm13.053 11.36 3.797 2.207c.59.343 1.334-.082 1.334-.76V8.26c0-.678-.745-1.103-1.334-.76l-3.797 2.208-2.243 1.304zm-1.04-.604-11.82 6.872 8.495-9.816zM3.693 2.273l9.82 11.331 2.095-1.217-10.84-9.05c-.45-.376-1.075.136-.775.936z"/></svg>
+            Google Play
           </a>
         </div>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
     </div>
   );
 }
