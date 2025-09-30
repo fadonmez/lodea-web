@@ -38,6 +38,8 @@ export default function RootLayout({
             <a href="/privacy" className="hover:underline">Privacy</a>
             <span>·</span>
             <a href="/terms" className="hover:underline">Terms</a>
+            <span>·</span>
+            <a href="/support" className="hover:underline">Support</a>
           </div>
         </footer>
       </body>
