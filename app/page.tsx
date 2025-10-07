@@ -31,6 +31,7 @@ export default function Home() {
             aria-label="Download on the App Store"
             aria-disabled={!hasAppStore}
             tabIndex={hasAppStore ? 0 : -1}
+            target="_blank"
           >
             <svg
               aria-hidden
@@ -52,6 +53,7 @@ export default function Home() {
             aria-label="Get it on Google Play"
             aria-disabled={!hasGooglePlay}
             tabIndex={hasGooglePlay ? 0 : -1}
+            target="_blank"
           >
             <svg
               aria-hidden
